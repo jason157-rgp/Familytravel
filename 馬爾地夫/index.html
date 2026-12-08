@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>馬爾地夫，兩個人的蜜月｜2024 回憶錄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Funnel+Sans:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap">
+<style>
+/* hallmark v2.0.0 | theme: refract (by hand, deal: manual) | refract: water/pool | genre: atmospheric | shape: photo memoir, long scroll | hero: stage | signature: the lifted portrait on the sandbank beside live water light */
+/* critique: a memoir, so the pictures carry it; type stays calm and the only decoration is the light on water */
+/* waive 58, 77-79: a memoir runs longer than 450 words by nature, each screen still holds one idea */
+/* waive 83: the family's own photographs are the content, so pictures exceed a third of the page */
+:root{
+  --color-paper:oklch(98.2% 0.006 95); --color-paper-2:oklch(96.4% 0.006 95); --color-paper-3:oklch(93.6% 0.008 95);
+  --color-ink:oklch(23% 0.035 245); --color-ink-2:oklch(36% 0.035 245); --color-muted:oklch(50% 0.025 240);
+  --color-rule:oklch(89.5% 0.008 230);
+  --color-accent:oklch(50% 0.12 234); --color-accent-hi:oklch(44% 0.12 236); --color-accent-ink:oklch(99% 0.003 95); --color-focus:oklch(56% 0.14 234);
+  --color-shade:oklch(86% 0.05 212); --color-shade-2:oklch(74% 0.07 220); --color-light:oklch(99.7% 0.004 95);
+  --color-corner:oklch(22% 0.03 240); --color-corner-ink:oklch(92% 0.01 230);
+  --edge-light:inset 0 1px 0 oklch(100% 0 0 / 0.9), inset 0 0 0 1px oklch(100% 0 0 / 0.55);
+  --shadow-card:18px 28px 48px -26px oklch(52% 0.09 220 / 0.38), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
+  --shadow-cast:28px 40px 70px -30px oklch(60% 0.11 212 / 0.45);
+  --font-display:"Funnel Display","Noto Sans TC","PingFang TC","Microsoft JhengHei",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Funnel Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",ui-sans-serif,system-ui,sans-serif;
+  --radius-card:22px; --radius-inner:12px; --radius-pill:999px;
+  --tracking-display:-0.02em;
+  --wrap:1120px; --gutter:clamp(20px,4vw,40px); --gap:clamp(12px,1.6vw,20px);
+  --space-section:clamp(88px,12vw,160px); --space-block:clamp(48px,6vw,80px);
+  --text-sm:14px; --text-md:17px; --text-lg:clamp(19px,1.7vw,22px);
+  --head-1:clamp(44px,6.4vw,84px); --head-2:clamp(34px,4.6vw,58px); --head-3:clamp(24px,2.6vw,32px);
+  --dur-short:180ms; --ease-out:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font-family:var(--font-body);font-size:var(--text-md);line-height:1.85;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:300;letter-spacing:var(--tracking-display);line-height:1.18;color:var(--color-ink);margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h1{font-size:var(--head-1);line-height:1.12}
+h2{font-size:var(--head-2)}
+h3{font-size:var(--head-3);font-weight:400}
+p{margin:0;max-width:34em;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.num{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{position:relative;isolation:isolate}
+.hero .light{position:absolute;inset:0 0 0 auto;width:62%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(to right,transparent 0%,var(--color-ink) 42%),linear-gradient(to bottom,var(--color-ink) 78%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,var(--color-ink) 42%),linear-gradient(to bottom,var(--color-ink) 78%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(86vh,760px);padding-block:clamp(28px,5vh,56px)}
+.hero .lead{font-size:var(--text-lg);color:var(--color-muted);margin-top:22px;max-width:22em;line-height:1.75}
+.hero .when{margin-top:10px;font-size:var(--text-sm);color:var(--color-muted)}
+.hero .when .num{font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;margin-top:30px;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-accent-ink);font:500 16px/1 var(--font-body);text-decoration:none;box-shadow:var(--shadow-card), inset 0 1px 0 oklch(100% 0 0 / 0.35);transition:background var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out)}
+.btn:hover{background:var(--color-accent-hi);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.hero figure{margin:0;justify-self:end;width:min(100%,430px)}
+.hero figure img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--radius-card);box-shadow:var(--edge-light),var(--shadow-cast)}
+
+/* stays, as ruled lanes */
+.lanes{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;border-top:1px solid var(--color-rule)}
+.lanes li{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--color-rule)}
+.lanes .d{white-space:nowrap;font-family:var(--font-display);font-size:clamp(22px,2.4vw,30px);font-weight:300;color:var(--color-ink);font-variant-numeric:tabular-nums;letter-spacing:var(--tracking-display)}
+.lanes .p{color:var(--color-ink);font-weight:500}
+.lanes .n{color:var(--color-muted);font-size:15px}
+
+/* sections */
+section{padding-top:var(--space-section)}
+.block{margin-top:var(--space-block)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,5vw,72px);align-items:end}
+.intro p{font-size:var(--text-lg);line-height:1.8}
+.day{display:block;font-size:var(--text-sm);color:var(--color-muted);margin-bottom:10px;font-weight:500}
+.note{margin-top:14px}
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap) clamp(20px,4vw,56px);align-items:center}
+.split>.t{grid-column:span 5}
+.split>.m{grid-column:span 7}
+.split.flip>.t{order:2}
+.split.flip>.m{order:1}
+.split>.t.w4{grid-column:span 4}.split>.m.w8{grid-column:span 8}
+.split>.t.w6{grid-column:span 6}.split>.m.w6{grid-column:span 6}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.grid.first{margin-top:clamp(28px,4vw,48px)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+figure.ph{margin:0;min-width:0}
+figure.ph img,figure.ph video{width:100%;height:auto;object-fit:cover;border-radius:var(--radius-inner);background:var(--color-shade);box-shadow:var(--shadow-card)}
+.a34 img,.a34 video{aspect-ratio:3/4}.a43 img,.a43 video{aspect-ratio:4/3}.a11 img,.a11 video{aspect-ratio:1/1}.a32 img,.a32 video{aspect-ratio:3/2}.a23 img,.a23 video{aspect-ratio:2/3}.a169 img,.a169 video{aspect-ratio:16/9}.a916 img,.a916 video{aspect-ratio:9/16}.a45 img,.a45 video{aspect-ratio:4/5}
+figure.ph.big img,figure.ph.big video{border-radius:var(--radius-card)}
+figcaption{font-size:var(--text-sm);color:var(--color-muted);margin-top:10px;line-height:1.6}
+
+/* a figure in sun */
+.figure-sun{display:flex;align-items:baseline;gap:14px;margin:6px 0 18px}
+.figure-sun .n{font-family:var(--font-display);font-weight:300;font-size:clamp(84px,11vw,150px);line-height:.9;color:var(--color-ink);letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+.figure-sun .u{font-size:var(--text-lg);color:var(--color-muted)}
+
+/* lit band */
+.band{position:relative;isolation:isolate;margin-top:var(--space-section);padding-block:var(--space-section);background:var(--color-shade)}
+.band .light{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.band .panel{background:color-mix(in oklab,var(--color-light) 84%,transparent);border-radius:var(--radius-card);box-shadow:var(--edge-light),var(--shadow-card);padding:clamp(24px,4vw,48px)}
+.band .panel p{font-size:var(--text-lg);line-height:1.8;margin-top:18px;max-width:36em}
+.band figcaption{color:var(--color-ink-2)}
+.clip{position:relative}
+.clip button{position:absolute;right:12px;top:12px;min-height:36px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:color-mix(in oklab,var(--color-light) 86%,transparent);color:var(--color-ink);font:500 13px/1 var(--font-body);box-shadow:var(--edge-light),var(--shadow-card);cursor:pointer;transition:background var(--dur-short) var(--ease-out)}
+.clip button:hover{background:var(--color-light)}
+
+.close{padding-bottom:var(--space-section)}
+footer{border-top:1px solid var(--color-rule);padding:32px 0 56px;font-size:var(--text-sm);color:var(--color-muted)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer a{text-underline-offset:3px}
+footer a:hover{color:var(--color-accent)}
+
+@media (max-width:820px){
+  .hero .light{width:100%;height:58%;inset:auto 0 0 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,var(--color-ink) 36%,var(--color-ink) 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,var(--color-ink) 36%,var(--color-ink) 80%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;gap:32px}
+  .hero figure{justify-self:center;width:min(78%,360px)}
+  .lanes li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .intro{grid-template-columns:minmax(0,1fr);align-items:start}
+  .split>.t,.split>.m,.split>.t.w4,.split>.m.w8,.split>.t.w6,.split>.m.w6{grid-column:span 12}
+  .split.flip>.t{order:1}.split.flip>.m{order:2}
+  .c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 6}
+  .grid .wide{grid-column:span 12}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.clip button{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+<style id="ft-corner-css">.ft-corner{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 18px;padding:7px 16px;background:#0f1c27;color:#c9d4dc;font:13px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.04em}.ft-corner .ft-l{margin-right:auto;color:#93a3af}.ft-corner a{color:#e9f0f4;text-decoration:none}.ft-corner a:hover,.ft-corner a:focus-visible{text-decoration:underline}</style>
+</head>
+<body>
+<div class="ft-corner"><span class="ft-l">馬爾地夫 2024 回憶錄</span><a href="../index.html">🏠 回總覽</a><a href="https://drive.google.com/drive/folders/1rFI671spWXWHr_o3JbmY4ufjXDR9EK_m" target="_blank" rel="noopener">📁 私人文件</a></div>
+
+<header class="hero">
+  <canvas class="light" data-light aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <div>
+      <h1>馬爾地夫，<br>兩個人的蜜月</h1>
+      <p class="lead">龜山下智久和桃園星野結衣，十天裡住過機場島、居民島，和一座度假村。</p>
+      <p class="when"><span class="num">2024</span> 年 <span class="num">5</span> 月 <span class="num">18</span> 日至 <span class="num">27</span> 日</p>
+      <a class="btn" href="#start">從出發那天看起</a>
+    </div>
+    <figure><img src="photos/n136.jpg" alt="沙洲上，他把穿白色洋裝的她抱起來，兩個人都在笑" style="object-position:50% 40%"></figure>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <ul class="lanes" aria-label="這趟住過的地方">
+    <li><span class="d">5/18</span><span class="p">機場島，h78</span><span class="n">一晚。深夜落地，先睡一覺</span></li>
+    <li><span class="d">5/19 至 5/22</span><span class="p">居民島 Maafushi，Kaani Palm Beach</span><span class="n">三晚。想先看看當地的生活</span></li>
+    <li><span class="d">5/22 至 5/26</span><span class="p">Pullman Maldives Maamutaa</span><span class="n">四晚。沙灘別墅兩晚，再換水上屋</span></li>
+    <li><span class="d">來回</span><span class="p">新加坡航空，樟宜轉機</span><span class="n">桃園出發，5/27 回到台北</span></li>
+  </ul>
+</div>
+
+<section id="start"><div class="wrap">
+  <div class="split">
+    <div class="t">
+      <span class="day">5 月 18 日</span>
+      <h2>先到樟宜，再往西飛</h2>
+      <p class="note">兩個行李箱，一紅一花。新航在樟宜轉機，行李直掛，剩下的時間剛好夠在蘭花孔雀前拍一張。落地馬列時天已經黑了，接送的車直接開到機場島的旅館，桌上兩杯藍色的迎賓飲料，是馬爾地夫的第一口。</p>
+    </div>
+    <div class="m">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a34 c6"><img loading="lazy" src="photos/o0.jpg" alt="她在桃園機場拉著紅色行李箱比讚"><figcaption>桃園機場，她的紅色行李箱</figcaption></figure>
+        <figure class="ph a34 c6"><img loading="lazy" src="photos/n0.jpg" alt="他在桃園機場扶著熱帶花紋的行李箱"><figcaption>他的那一個，花得很應景</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o5.jpg" alt="她在機上戴著耳機、裹著毯子"><figcaption>機上，整個人裹進毯子裡</figcaption></figure>
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o14.jpg" alt="她站在樟宜機場的蘭花孔雀造景前"><figcaption>樟宜機場的蘭花孔雀</figcaption></figure>
+    <figure class="ph a34 c4 wide"><img loading="lazy" src="photos/o23.jpg" alt="桌上兩杯藍色的迎賓飲料"><figcaption>深夜抵達，兩杯藍色的迎賓飲料</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="intro">
+    <div><span class="day">5 月 19 日至 21 日</span><h2>先住三晚居民島</h2></div>
+    <p>這是兩個人自己要求的：去度假村之前，先看看當地人怎麼生活。快艇經過馬列的藍頂清真寺，半個多小時後靠上 Maafushi。事後回想，這三晚很值得。</p>
+  </div>
+  <div class="grid first">
+    <figure class="ph a32 c8 big wide"><img loading="lazy" src="photos/o37.jpg" alt="兩個人在沙灘上的 MAAFUSHI 字樣前自拍"><figcaption>上島第一張合照</figcaption></figure>
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o35.jpg" alt="從船上看馬列的藍頂清真寺" style="object-position:50% 60%"><figcaption>快艇上看到的藍頂清真寺</figcaption></figure>
+  </div>
+
+  <div class="block split flip">
+    <div class="t">
+      <h3>Hot Bite 的第一餐</h3>
+      <p class="note">上島第一餐在藍白色的 Hot Bite：漢堡、鳳梨炒飯，和一杯粉紅色奶昔，是居民島上印象最好的一餐。隔天另一家的冬陰湯又鹹又酸，也一起記住了。</p>
+    </div>
+    <div class="m">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a43 c7"><img loading="lazy" src="photos/n19.jpg" alt="鳳梨炒飯、漢堡和薯條"><figcaption>鳳梨炒飯裝在半顆鳳梨裡</figcaption></figure>
+        <figure class="ph a34 c5"><img loading="lazy" src="photos/o43.jpg" alt="她坐在藍白色的餐廳裡，桌上一杯粉紅色奶昔" style="object-position:50% 30%"><figcaption>等餐的時候</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="block split">
+    <div class="t">
+      <h3>比基尼海灘的早晨</h3>
+      <p class="note">早上八點帶著面鏡下海。離岸沒幾步，就有一整群黃藍色的魚貼著沙地游過去。</p>
+    </div>
+    <div class="m">
+      <figure class="ph a169 big clip"><video muted loop playsinline preload="none" poster="video/fish.jpg" aria-label="一群黃藍色的魚貼著沙地游過"><source src="video/fish.mp4" type="video/mp4"></video><figcaption>離岸幾步遠的魚群</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a43 c6"><img loading="lazy" src="photos/o68.jpg" alt="兩個人戴著浮潛面鏡在海裡自拍"><figcaption>下水前先自拍</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o74.jpg" alt="她站在海裡高舉右手" style="object-position:50% 70%"><figcaption>水只到腰</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o70.jpg" alt="她坐在沙灘的鞦韆上" style="object-position:35% 50%"><figcaption>沙灘上的鞦韆</figcaption></figure>
+  </div>
+
+  <div class="block split flip">
+    <div class="t">
+      <h3>他提議的水上摩托車</h3>
+      <p class="note">水上摩托車和拖曳圈是他提議的，兩個人都玩了。上岸後換到旅館頂樓的無邊際泳池，池水和海是同一個顏色。</p>
+    </div>
+    <div class="m">
+      <figure class="ph a169 big clip"><video muted loop playsinline preload="none" poster="video/jetski.jpg" aria-label="坐在拖曳圈上，看前方的水上摩托車破浪前進"><source src="video/jetski.mp4" type="video/mp4"></video><figcaption>從拖曳圈上看出去</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a43 c4"><img loading="lazy" src="photos/o128.jpg" alt="兩個人戴著安全帽、穿救生衣自拍"><figcaption>出發前</figcaption></figure>
+    <figure class="ph a43 c4"><img loading="lazy" src="photos/o166.jpg" alt="兩個人在頂樓無邊際泳池裡合照，背後是海" style="object-position:70% 60%"><figcaption>頂樓的無邊際泳池</figcaption></figure>
+    <figure class="ph a43 c4 wide"><img loading="lazy" src="photos/o152.jpg" alt="她靠在泳池邊，池水和天空一樣藍" style="object-position:50% 62%"><figcaption>池水和海同一個顏色</figcaption></figure>
+  </div>
+
+  <div class="block split">
+    <div class="t">
+      <h3>一個人的兩支氣瓶</h3>
+      <div class="figure-sun"><span class="n">30</span><span class="u">公尺的能見度</span></div>
+      <p>第三天下午他獨自出海，在 Biyadhoo 一帶潛了兩支氣瓶。能見度大約三十公尺，在台灣沒見過。大魚這天沒有出現。她留在旅館做 SPA，說很不錯。</p>
+    </div>
+    <div class="m">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a43 c6"><img loading="lazy" src="photos/o180.jpg" alt="他在潛水船上自拍，船尾是白色浪花"><figcaption>出海的船上</figcaption></figure>
+        <figure class="ph a43 c6"><img loading="lazy" src="photos/o177.jpg" alt="潛水船上排著一整列氣瓶"><figcaption>一整排氣瓶</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>島上的街</h3>
+    <p class="note">甜筒、路邊的烤香腸、橘紅色門面的 Fine Bake，和整面牆的鑰匙圈。最後一晚，戰利品鋪滿了一張床。</p>
+    <div class="grid first">
+      <figure class="ph a34 c3"><img loading="lazy" src="photos/o98.jpg" alt="她戴著草帽吃甜筒" style="object-position:50% 35%"><figcaption>她的甜筒</figcaption></figure>
+      <figure class="ph a34 c3"><img loading="lazy" src="photos/o97.jpg" alt="他穿黑色上衣吃甜筒" style="object-position:50% 35%"><figcaption>他的甜筒</figcaption></figure>
+      <figure class="ph a34 c3"><img loading="lazy" src="photos/o104.jpg" alt="他站在橘色小攤前拿著兩串烤香腸"><figcaption>路邊的烤香腸</figcaption></figure>
+      <figure class="ph a34 c3"><img loading="lazy" src="photos/n56.jpg" alt="橘紅色門面的 Fine Bake 麵包店，門口停著一台腳踏車"><figcaption>Fine Bake</figcaption></figure>
+      <figure class="ph a34 c4"><img loading="lazy" src="photos/o53.jpg" alt="紀念品店整面牆的鑰匙圈"><figcaption>整面牆的鑰匙圈</figcaption></figure>
+      <figure class="ph a34 c4"><img loading="lazy" src="photos/n62.jpg" alt="床上整齊排滿買回來的紀念品"><figcaption>戰利品鋪滿一床</figcaption></figure>
+      <figure class="ph a34 c4 wide"><img loading="lazy" src="photos/o58.jpg" alt="傍晚她走在亮著粉紅色燈光的樹下"><figcaption>傍晚去 Moonlight 吃飯的路上</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="split">
+    <div class="t">
+      <span class="day">5 月 22 日</span>
+      <h2>雨中的螺旋槳飛機</h2>
+      <p class="note">清晨搭快艇回機場，在度假村的貴賓室等到下午。登機時下著雨，起飛後雲散開，窗外是一圈一圈的環礁。一個小時後降落 Kooddoo，再換快艇上島。</p>
+    </div>
+    <div class="m">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a34 c6 clip"><video muted loop playsinline preload="none" poster="video/plane.jpg" aria-label="從螺旋槳飛機的窗戶往外看，飛機掠過淺綠色的礁盤準備降落"><source src="video/plane.mp4" type="video/mp4"></video><figcaption>降落前，掠過礁盤</figcaption></figure>
+        <figure class="ph a34 c6"><img loading="lazy" src="photos/o222.jpg" alt="從空中看深藍海面上的環礁"><figcaption>一圈一圈的環礁</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a43 c4"><img loading="lazy" src="photos/o209.jpg" alt="雨中停機坪上的藍色螺旋槳飛機"><figcaption>登機時還下著雨</figcaption></figure>
+    <figure class="ph a43 c4"><img loading="lazy" src="photos/o233.jpg" alt="她走在 Kooddoo 的停機坪上，背後是藍色的小飛機" style="object-position:50% 70%"><figcaption>Kooddoo，天已經放晴</figcaption></figure>
+    <figure class="ph a43 c4 wide"><img loading="lazy" src="photos/o243.jpg" alt="她在快艇上戴著草帽比 YA，背後是藍綠色的海" style="object-position:50% 25%"><figcaption>最後一段，快艇上島</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="intro">
+    <div><span class="day">5 月 22 日至 26 日</span><h2>Pullman 的四天</h2></div>
+    <p>前兩晚住沙灘別墅，後兩晚換到水上屋。兩個人都比較喜歡水上屋，她最常待的地方，是房間外那座泳池。</p>
+  </div>
+  <div class="grid first">
+    <figure class="ph a169 c12 big"><img loading="lazy" src="photos/o255.jpg" alt="長長的木棧道通往一整排水上屋" style="object-position:50% 60%"><figcaption>通往水上屋的棧道</figcaption></figure>
+  </div>
+
+  <div class="block split">
+    <div class="t">
+      <h3>床上寫著 Happy Honeymoon</h3>
+      <p class="note">進房第一眼，床上用花排了一顆心和 Happy Honeymoon。她說很驚喜，也很浪漫。那天晚上剛好滿月，是巧合。</p>
+    </div>
+    <div class="m">
+      <figure class="ph a43 big"><img loading="lazy" src="photos/o263.jpg" alt="床上用花瓣和葉子排出愛心與 HAPPY HONEYMOON"><figcaption>沙灘別墅的床</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o275.jpg" alt="桌上幾杯橘色和紅色的迎賓調飲"><figcaption>抵達的第一輪飲料</figcaption></figure>
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o281.jpg" alt="傍晚的泳池和椰子樹，天空是藍紫色"><figcaption>天黑前的泳池</figcaption></figure>
+    <figure class="ph a34 c4 wide"><img loading="lazy" src="photos/o277.jpg" alt="夜空裡一輪滿月"><figcaption>剛好滿月</figcaption></figure>
+  </div>
+
+  <div class="block split flip">
+    <div class="t w4">
+      <h3>她選的那一張</h3>
+      <p class="note">如果整趟只能留一個畫面，她選的是這張：兩個人站在 Pullman 的綠牆招牌前。</p>
+    </div>
+    <div class="m w8">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a34 c7 big"><img loading="lazy" src="photos/o322.jpg" alt="兩個人站在 Pullman 的綠色植生牆招牌前合照"><figcaption>第二天早上</figcaption></figure>
+        <figure class="ph a23 c5"><img loading="lazy" src="photos/o324.jpg" alt="兩個人站在棧道盡頭，背後是藍綠色的海"><figcaption>棧道盡頭</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a32 c6"><img loading="lazy" src="photos/o334.jpg" alt="她穿綠色洋裝坐在棧道邊，腳懸在海面上"><figcaption>坐在棧道邊</figcaption></figure>
+    <figure class="ph a32 c6"><img loading="lazy" src="photos/o312.jpg" alt="清晨無邊際泳池裡的藍色雕塑"><figcaption>清晨的泳池</figcaption></figure>
+  </div>
+
+  <div class="block">
+    <h3>受邀去看總統別墅的日落</h3>
+    <p class="note">第二天傍晚，度假村招待住客參觀總統別墅。一杯酒、一張懸在海上的吊床網、一張撞球檯，太陽就在露台正前方落下去。</p>
+    <div class="grid first">
+      <figure class="ph a34 c4"><img loading="lazy" src="photos/o364.jpg" alt="她坐在沙發上拿著一杯紅酒，背後是海" style="object-position:50% 30%"><figcaption>她和那杯紅酒</figcaption></figure>
+      <figure class="ph a34 c4"><img loading="lazy" src="photos/o360.jpg" alt="從茅草屋簷下看出去的日落"><figcaption>露台正前方的太陽</figcaption></figure>
+      <figure class="ph a34 c4 wide"><img loading="lazy" src="photos/o374.jpg" alt="他站在落地窗前喝酒的側影"><figcaption>他的側影</figcaption></figure>
+      <figure class="ph a32 c6"><img loading="lazy" src="photos/o385.jpg" alt="她穿綠色洋裝走在露台邊緣，背後是暮色的海"><figcaption>走在露台邊</figcaption></figure>
+      <figure class="ph a32 c6"><img loading="lazy" src="photos/o376.jpg" alt="別墅外懸在海面上的吊床網，有人躺在上面" style="object-position:50% 70%"><figcaption>懸在海上的吊床網</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="block split">
+    <div class="t">
+      <span class="day">5 月 24 日</span>
+      <h3>獨木舟、立槳，和房間的泳池</h3>
+      <p class="note">獨木舟兩個人一起划，她坐前面，出力的是後面那位。之後他一個人站上立槳。下午搬進水上屋，她一路泡到天色變暗。晚上是海鮮燒烤之夜，壽司排成一圈一圈；沙灘上的燭光座位是布景，兩個人在餐廳裡吃。</p>
+    </div>
+    <div class="m">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a34 c6 clip"><video muted loop playsinline preload="none" poster="video/kayak.jpg" aria-label="從獨木舟後座看前面划槳的她"><source src="video/kayak.mp4" type="video/mp4"></video><figcaption>後座看出去</figcaption></figure>
+        <figure class="ph a34 c6"><img loading="lazy" src="photos/o440.jpg" alt="他穿著救生衣站在立槳上划水"><figcaption>站起來了</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o447.jpg" alt="她在水上屋的無邊際泳池裡，背後是海" style="object-position:50% 40%"><figcaption>水上屋的泳池</figcaption></figure>
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o463.jpg" alt="壽司排成一圈一圈的同心圓"><figcaption>海鮮燒烤之夜的壽司</figcaption></figure>
+    <figure class="ph a34 c4 wide"><img loading="lazy" src="photos/o461.jpg" alt="夜裡沙灘上點著燭火的座位"><figcaption>沙灘上的燭光布景</figcaption></figure>
+  </div>
+</div></section>
+
+<div class="band">
+  <canvas class="light" data-light aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="panel">
+      <h2>海裡的鄰居</h2>
+      <p>潛水沒等到的鯊魚，幾天後自己游到了水上屋腳邊。早上的淺灘有一隻小鯊魚，傍晚三隻魟魚排成一列從露台下經過，都是他先發現的。兩個人也一起下水，在房礁看了水上屋的樁腳和珊瑚。</p>
+      <p>居民島那幾天海況不好，沒能出海看成群的護士鯊，她一直覺得可惜。這幾位鄰居，算是補上了一點。</p>
+    </div>
+    <div class="grid first">
+      <figure class="ph a169 c8 big clip wide"><video muted loop playsinline preload="none" poster="video/shark.jpg" aria-label="淺灘上一隻小鯊魚慢慢游過"><source src="video/shark.mp4" type="video/mp4"></video><figcaption>5 月 25 日早上，淺灘上的小鯊魚</figcaption></figure>
+      <figure class="ph a34 c4 clip"><video muted loop playsinline preload="none" poster="video/rays.jpg" aria-label="三隻魟魚排成一列從木棧道下游過"><source src="video/rays.mp4" type="video/mp4"></video><figcaption>傍晚，魟魚排隊經過</figcaption></figure>
+      <figure class="ph a34 c4 clip"><video muted loop playsinline preload="none" poster="video/ray.jpg" aria-label="一隻魟魚從棧道旁的淺水游過"><source src="video/ray.mp4" type="video/mp4"></video><figcaption>棧道旁的第一隻魟魚</figcaption></figure>
+      <figure class="ph a169 c8 big clip wide"><video muted loop playsinline preload="none" poster="video/reef.jpg" aria-label="水下畫面，水上屋的樁腳之間長著珊瑚"><source src="video/reef.mp4" type="video/mp4"></video><figcaption>房礁下，水上屋的樁腳</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <div class="intro">
+    <div><span class="day">5 月 25 日</span><h2>沙洲上的那個早晨</h2></div>
+    <p>這天安排了度假村的蜜月寫真。白色洋裝是她特地準備的。攝影師要兩個人撒花瓣、牽手、抱起來轉圈，最難的是跳躍。後來沖洗出來帶回家的，是抱起來的那一張，也是兩個人最喜歡的。</p>
+  </div>
+  <div class="grid first">
+    <figure class="ph a32 c12 big"><img loading="lazy" src="photos/n130.jpg" alt="沙洲上兩個人面對面，玫瑰花瓣撒在空中"><figcaption>花瓣撒出去的那一秒</figcaption></figure>
+    <figure class="ph a32 c6"><img loading="lazy" src="photos/n131.jpg" alt="兩個人牽著手走在沙洲上的背影"><figcaption>牽手往前走</figcaption></figure>
+    <figure class="ph a32 c6"><img loading="lazy" src="photos/n139.jpg" alt="他單膝跪在沙灘上牽著她的手"><figcaption>再跪一次</figcaption></figure>
+    <figure class="ph a32 c6"><img loading="lazy" src="photos/n148.jpg" alt="兩個人在沙灘上同時跳起來"><figcaption>最難的是跳躍</figcaption></figure>
+    <figure class="ph a32 c6"><img loading="lazy" src="photos/n146.jpg" alt="兩個人並肩躺在沙洲上"><figcaption>拍到躺下來</figcaption></figure>
+  </div>
+  <div class="grid">
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o496.jpg" alt="白沙上用玫瑰花瓣排出的愛心"><figcaption>沙灘上的花瓣</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o511.jpg" alt="她穿白色蕾絲洋裝站在沙洲上"><figcaption>特地準備的洋裝</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o534.jpg" alt="她走在通往茅草涼亭的棧道上，雙手撥起頭髮"><figcaption>攝影師走了，繼續自己拍</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/n181.jpg" alt="沖洗出來的相片放在桌上，是他把她抱起來的那一張"><figcaption>帶回家的那一張</figcaption></figure>
+  </div>
+
+  <div class="block split flip">
+    <div class="t">
+      <h3>最後一個日落</h3>
+      <p class="note">傍晚她去上 Zumba。這是她在島上最喜歡的課，下課後主動找老師聊天，說自己在台灣也跳。他在另一頭的露台抽水煙。課後兩個人在椰子樹下會合，天空整片燒成橘紅色。</p>
+    </div>
+    <div class="m">
+      <figure class="ph a32 big"><img loading="lazy" src="photos/o656.jpg" alt="橘紅色晚霞下，兩個人在椰子樹前自拍"><figcaption>島上的最後一個晚霞</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="ph a34 c3 clip"><video muted loop playsinline preload="none" poster="video/zumba.jpg" aria-label="戶外木平台上的 Zumba 課"><source src="video/zumba.mp4" type="video/mp4"></video><figcaption>日落前的 Zumba 課</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o636.jpg" alt="她和健身課老師比著手勢合照" style="object-position:50% 30%"><figcaption>和健身課老師</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o645.jpg" alt="她面向橘紅色的晚霞，撥著頭髮的背影"><figcaption>整片橘紅</figcaption></figure>
+    <figure class="ph a34 c3"><img loading="lazy" src="photos/o641.jpg" alt="晚霞下兩個人並肩站在沙灘上"><figcaption>椰子樹下會合</figcaption></figure>
+  </div>
+
+  <div class="block split">
+    <div class="t">
+      <span class="day">5 月 26 日</span>
+      <h3>道別</h3>
+      <p class="note">離開那天早上又走了一圈島，坐了刻著 Live Limitless 的鞦韆，在 Souq Oven 吃完最後一餐，四天裡最常去的就是這家。臨走前，和在島上認識的朋友們拍了一張合照。</p>
+    </div>
+    <div class="m">
+      <div class="grid" style="margin-top:0">
+        <figure class="ph a34 c6"><img loading="lazy" src="photos/o671.jpg" alt="她坐在海邊的鞦韆上回頭笑"><figcaption>海邊的鞦韆</figcaption></figure>
+        <figure class="ph a34 c6"><img loading="lazy" src="photos/o687.jpg" alt="六個人在泳池邊的合照" style="object-position:50% 60%"><figcaption>在島上認識的朋友們</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <div class="intro">
+    <div><span class="day">5 月 26 日至 27 日</span><h2>回家的路，和下一次</h2></div>
+    <p>回程的小飛機上是整片夕陽。隔天清晨到樟宜，Jewel 的雨漩渦還沒開始放水。回到台北，當晚去了南機場夜市。2027 年 3 月，會帶著小魚乾再回新加坡，這次要看到瀑布。</p>
+  </div>
+  <div class="grid first">
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o707.jpg" alt="從飛機窗戶看出去的環礁"><figcaption>再看一次環礁</figcaption></figure>
+    <figure class="ph a34 c4"><img loading="lazy" src="photos/o710.jpg" alt="雲層上方的夕陽"><figcaption>小飛機上的夕陽</figcaption></figure>
+    <figure class="ph a34 c4 wide"><img loading="lazy" src="photos/o718.jpg" alt="Jewel 的玻璃穹頂，中央的瀑布還沒放水"><figcaption>還沒放水的雨漩渦</figcaption></figure>
+    <figure class="ph a43 c4"><img loading="lazy" src="photos/o721.jpg" alt="她站在 Jewel 的花園步道上" style="object-position:50% 30%"><figcaption>Jewel 的花園步道</figcaption></figure>
+    <figure class="ph a43 c4"><img loading="lazy" src="photos/n188.jpg" alt="他站在 Jewel 的花園步道上"><figcaption>換他站過去</figcaption></figure>
+    <figure class="ph a43 c4 wide"><img loading="lazy" src="photos/o736.jpg" alt="她走在樟宜機場的出境大廳"><figcaption>樟宜的出境大廳，準備回家</figcaption></figure>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap in">
+  <span>照片與影片由兩個人自己拍攝；沙洲上的那一組出自度假村的攝影師。</span>
+  <a href="../index.html">回到家庭旅遊總覽</a>
+</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* water light: caustics drawn small and scaled up */
+  var TAU = Math.PI*2;
+  function Light(cv){
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.t = Math.random()*40; this.on = false;
+    this.size();
+  }
+  Light.prototype.size = function(){
+    var r = this.cv.getBoundingClientRect();
+    var w = Math.max(60, Math.round(r.width/7)), h = Math.max(40, Math.round(r.height/7));
+    if (w*h > 26000){ var s = Math.sqrt(26000/(w*h)); w = Math.round(w*s); h = Math.round(h*s); }
+    this.cv.width = w; this.cv.height = h; this.img = this.ctx.createImageData(w,h);
+  };
+  Light.prototype.draw = function(){
+    var w=this.cv.width,h=this.cv.height,d=this.img.data,t=this.t*0.42+23,asp=w/h,k=0;
+    for (var y=0;y<h;y++){ for (var x=0;x<w;x++){
+      var px=((x/w*asp*1.6)*TAU)%TAU-250, py=((y/h*1.6)*TAU)%TAU-250, ix=px, iy=py, c=1, it=0.005;
+      for (var n=0;n<4;n++){
+        var tt=t*(1-3.5/(n+1));
+        var nx=px+Math.cos(tt-ix)+Math.sin(tt+iy), ny=py+Math.sin(tt-iy)+Math.cos(tt+ix);
+        ix=nx; iy=ny;
+        var a=px/(Math.sin(ix+tt)/it), b=py/(Math.cos(iy+tt)/it);
+        c+=1/Math.sqrt(a*a+b*b);
+      }
+      c/=4; c=1.17-Math.pow(c,1.4); var v=Math.pow(Math.abs(c),8); if(v>1)v=1;
+      /* shade to light, a faint warm split at the brightest seams */
+      var u=Math.min(1,v*1.9); d[k++]=160+(255-160)*u; d[k++]=214+(254-214)*u; d[k++]=232+(251-232)*u; d[k++]=255;
+    }}
+    this.ctx.putImageData(this.img,0,0);
+  };
+  var lights = [].slice.call(document.querySelectorAll('canvas[data-light]')).map(function(c){ return new Light(c); });
+  lights.forEach(function(l){ l.draw(); });
+  var last = 0;
+  function tick(ts){
+    if (ts-last > 55){
+      var dt = Math.min(0.12,(ts-last)/1000); last = ts;
+      lights.forEach(function(l){ if(l.on){ l.t += dt; l.draw(); } });
+    }
+    requestAnimationFrame(tick);
+  }
+  var rs; window.addEventListener('resize', function(){ clearTimeout(rs); rs = setTimeout(function(){ lights.forEach(function(l){ l.size(); l.draw(); }); }, 200); });
+
+  /* clips: play only while on screen; a button to pause each one */
+  var clips = [].slice.call(document.querySelectorAll('.clip'));
+  clips.forEach(function(f){
+    var v = f.querySelector('video'), b = document.createElement('button');
+    b.type = 'button'; f.insertBefore(b, v.nextSibling);
+    function label(){ b.textContent = v.paused ? '播放' : '暫停'; b.setAttribute('aria-label', (v.paused ? '播放' : '暫停') + '這段影片'); }
+    f._want = !reduce;
+    b.addEventListener('click', function(){ if (v.paused){ f._want = true; v.play().catch(function(){}); } else { f._want = false; v.pause(); } });
+    v.addEventListener('play', label); v.addEventListener('pause', label); label();
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var el = e.target;
+        if (el.tagName === 'CANVAS'){ lights.forEach(function(l){ if (l.cv === el) l.on = e.isIntersecting && !reduce; }); }
+        else { var v = el.querySelector('video'); if (e.isIntersecting && el._want){ v.play().catch(function(){}); } else { v.pause(); } }
+      });
+    }, {rootMargin:'120px 0px'});
+    lights.forEach(function(l){ io.observe(l.cv); });
+    clips.forEach(function(f){ io.observe(f); });
+  } else {
+    lights.forEach(function(l){ l.on = !reduce; });
+  }
+  if (!reduce) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
