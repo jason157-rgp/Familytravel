@@ -265,3 +265,7 @@ details.logbox > summary { cursor: pointer; width: max-content; padding-block: v
 .spot-ph figcaption a { color: inherit; }
 .spots .intro { margin: .35rem 0 .3rem; color: var(--color-ink); }
 .spots .info { margin: 0; color: var(--color-muted); }
+
+/* 參考資料連結跳到的欄位 */
+.rows > li[id], .spots > li[id], tr[id], dt[id], .tile[id] { scroll-margin-top: calc(var(--bar-h) + var(--space-lg)); }
+.rows > li:target, .spots > li:target, tr:target > td, dt:target, dt:target + dd, .tile:target { background: color-mix(in oklab, var(--color-accent) 12%, transparent); transition: background .4s; }
