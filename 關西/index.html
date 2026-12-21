@@ -244,7 +244,8 @@
             <tr><td>門票：鐵博、水族館、動物園、USJ、麵包超人</td><td>估算</td><td>約 ¥34,000</td></tr>
             <tr><td>餐費（每天約 ¥8,000，含超商早餐）</td><td>估算</td><td>約 ¥56,000</td></tr>
             <tr><td>採購預算（嬰兒用品、藥妝、伴手禮、御朱印）</td><td>估算</td><td>約 ¥40,000</td></tr>
-            <tr><td>網路、桃園機場交通、旅平險</td><td>估算</td><td>另計</td></tr>
+            <tr><td>桃園機場接送（玉山無限卡，去程＋回程自付）</td><td>已預約</td><td>NT$800</td></tr>
+            <tr><td>網路、旅平險</td><td>估算</td><td>另計</td></tr>
           </table></div>
         </div>
         <div>
@@ -271,6 +272,7 @@
       <details class="logbox">
         <summary>版本紀錄</summary>
         <ul class="log">
+          <li>v2.5.0（2026/12/21）玉山機場接送去回程都已預約（肯驛車行，高級轎車、後向式安全座椅），自付共 NT$800；兩個接送時間點加上「預約單」按鈕（連到私人文件）與肯驛客服電話；移除預約待辦。</li>
           <li>v2.4.0（2026/11/29）去回程桃園機場交通改玉山無限卡機場接送（12/18 10:00 開放預約），取消機場外圍停車。</li>
           <li>v2.3.0（2026/11/27）景點區每個景點加上簡介與照片（Wikimedia Commons 開放授權，照片下方署名）。</li>
           <li>v2.2.0（2026/11/27）1/9 晚餐改出境區 ☆Soup（U.First 換餐），飯後逛 USJ 商店、好奇猴喬治遊戲區；記錄京都東山東急（11/11、11/27）與 OMO7（11/27）書面回覆：小魚乾已登記、早餐免費、微波爐、Airporter 代交與代收。</li>
@@ -314,6 +316,7 @@
     var acts = '';
     if (it.p) acts += '<a href="' + K.navUrl(it.p) + '" target="_blank" rel="noopener">導航</a>';
     (it.tel || []).forEach(function (t) { acts += '<a href="' + K.telUrl(t) + '">打電話 ' + esc(t) + '</a>'; });
+    (it.links || []).forEach(function (l) { acts += '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; });
     if (it.ref) acts += '<a href="#' + it.ref + '">參考資料</a>';
     return '<li id="' + it.id + '"><div class="t">' + esc(it.t) + (it.tz === 'TW' ? '<span class="tw">台灣時間</span>' : '') + '</div><div><h4>' + esc(it.title) + tag + '</h4>' +
       (it.gist ? '<p class="g">' + esc(it.gist) + '</p>' : '') + fields(it) +
