@@ -60,6 +60,41 @@
       K.store.set(key, JSON.stringify(o)); cb(o);
     }).catch(function () { cb(hit || { note: '天氣暫時抓不到（' + loc.n + '），晚點再看' }); });
   };
+  /* 購物清單（企劃書與 App 共用）：勾選存在 <key>-state 的 shop，兩頁同一個瀏覽器會同步 */
+  var SK = T.key + '-state';
+  K.shopState = function () { return K.store.json(SK, {}).shop || {}; };
+  K.shopSet = function (id, on) {
+    var st = K.store.json(SK, {}); st.shop = st.shop || {};
+    if (on) st.shop[id] = 1; else delete st.shop[id];
+    K.store.set(SK, JSON.stringify(st)); return st.shop;
+  };
+  K.shopLeft = function (k, st) { var g = T.shop.filter(function (x) { return x.k === k; })[0], n = g.items.filter(function (x) { return !st[x.id]; }).length; return n ? '剩 ' + n + ' 項' : '買齊了'; };
+  /* 行程時間點上的購物按鈕 */
+  K.shopLinks = function (it, cls, st) {
+    return (it.shop || []).map(function (k) {
+      var g = T.shop.filter(function (x) { return x.k === k; })[0];
+      return '<a class="' + cls + '" href="#shop-' + k + '">🛒 ' + K.esc(g.s) + '（<span data-left="' + k + '">' + K.shopLeft(k, st) + '</span>）</a>';
+    }).join('');
+  };
+  /* 清單本體：每個店家一區，附上會經過的行程時間 */
+  K.shopHtml = function (st) {
+    return T.shop.map(function (g) {
+      var at = [];
+      T.days.forEach(function (d) { d.items.forEach(function (it) { if ((it.shop || []).indexOf(g.k) >= 0) at.push('<a href="#' + it.id + '" data-go="' + it.id + '">' + K.esc(d.label) + ' ' + K.esc(it.t) + '</a>'); }); });
+      return '<section class="shop-g" id="shop-' + g.k + '"><h3>' + K.esc(g.g) + '</h3><p class="shop-w">' + K.esc(g.w) + '</p>' +
+        (at.length ? '<p class="shop-at">↩ 看行程：' + at.join('') + '</p>' : '') +
+        g.items.map(function (x) {
+          var ok = !!st[x.id];
+          return '<label class="' + (ok ? 'ok' : '') + '"><input type="checkbox" data-sh="' + x.id + '"' + (ok ? ' checked' : '') + '><span>' + (x.who ? '<em>' + K.esc(x.who) + '</em>' : '') + K.esc(x.n) + '<i>' + K.esc(x.d) + '</i>' + (x.img ? '<img src="' + K.esc(x.img) + '" alt="' + K.esc(x.n) + ' 包裝" width="130" height="137">' : '') + '</span></label>';
+        }).join('') + '</section>';
+    }).join('');
+  };
+  /* 依最新勾選狀態更新畫面上的框框與按鈕數字 */
+  K.shopPaint = function (st) {
+    document.querySelectorAll('[data-sh]').forEach(function (c) { c.checked = !!st[c.dataset.sh]; c.parentNode.classList.toggle('ok', c.checked); });
+    document.querySelectorAll('[data-left]').forEach(function (e) { e.textContent = K.shopLeft(e.dataset.left, st); });
+  };
+
   K.wxText = function (o) {
     if (!o) return '';
     if (o.note) return o.note;
