@@ -81,6 +81,15 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 .pk label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:15px}
 .pk input{width:20px;height:20px;accent-color:var(--pine)}
 .pk label.ok span{color:var(--muted);text-decoration:line-through}
+.sh b{margin-top:14px;font-size:14.5px;color:inherit}
+.sh b:first-child{margin-top:2px}
+.sh small,.shn{display:block;font-size:12.5px;color:var(--muted)}
+.sh label{align-items:flex-start;padding:7px 0}
+.sh input{flex:none;margin-top:2px}
+.sh i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.sh em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:0 7px;margin-right:6px;border-radius:99px;background:var(--pine);color:#fff}
+.sh img{display:block;width:130px;height:auto;margin-top:6px;border-radius:8px}
+.shn{margin:12px 0 0}
 .foot{margin:24px 0 8px;text-align:center;font-size:12px;color:var(--muted)}
 
 /* 給櫃台看 */
@@ -107,7 +116,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
   'use strict';
   var T = window.TRIP, K = window.KIT, esc = K.esc, $ = function (s) { return document.querySelector(s); };
   var KEY = T.key + '-state';
-  var S = K.store.json(KEY, {}); S.delay = S.delay || {}; S.skip = S.skip || {}; S.pack = S.pack || {};
+  var S = K.store.json(KEY, {}); S.delay = S.delay || {}; S.skip = S.skip || {}; S.pack = S.pack || {}; S.shop = S.shop || {};
   function save() { K.store.set(KEY, JSON.stringify(S)); }
   var view = null; // 目前看哪一天（index）
 
@@ -197,6 +206,11 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
     }).join('') + '</ol>';
     if (d.evening) h += '<div class="eve"><b>🌙 睡前</b><ul>' + d.evening.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
 
+    // 購物
+    if (T.shop) h += '<div class="h2" id="shop">購物清單</div><div class="card pk sh">' + T.shop.map(function (g) {
+      return '<b>' + esc(g.g) + '</b><small>' + esc(g.w) + '</small>' + g.items.map(function (x) { var ok = !!S.shop[x.id]; return '<label class="' + (ok ? 'ok' : '') + '"><input type="checkbox" data-sh="' + x.id + '"' + (ok ? ' checked' : '') + '><span>' + (x.who ? '<em>' + esc(x.who) + '</em>' : '') + esc(x.n) + '<i>' + esc(x.d) + '</i>' + (x.img ? '<img src="' + esc(x.img) + '" alt="' + esc(x.n) + ' 包裝" loading="lazy">' : '') + '</span></label>'; }).join('');
+    }).join('') + '<p class="shn">' + esc(T.shopNote) + '</p></div>';
+
     // 打包
     h += '<div class="h2">打包清單</div><div class="card pk">' + T.pack.map(function (g, gi) {
       return '<b>' + esc(g.g) + '</b>' + g.items.map(function (x, xi) { var k = gi + ':' + xi, ok = !!S.pack[k]; return '<label class="' + (ok ? 'ok' : '') + '"><input type="checkbox" data-pk="' + k + '"' + (ok ? ' checked' : '') + '><span>' + esc(x) + '</span></label>'; }).join('');
@@ -224,6 +238,8 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
     }
   });
   document.addEventListener('change', function (e) {
+    var sh = e.target.dataset && e.target.dataset.sh;
+    if (sh) { if (e.target.checked) S.shop[sh] = 1; else delete S.shop[sh]; save(); e.target.parentNode.classList.toggle('ok', e.target.checked); return; }
     var k = e.target.dataset && e.target.dataset.pk; if (!k) return;
     if (e.target.checked) S.pack[k] = 1; else delete S.pack[k];
     save(); e.target.parentNode.classList.toggle('ok', e.target.checked);
