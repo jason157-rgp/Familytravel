@@ -117,9 +117,10 @@
   };
   // 待辦：未完成依 at（日期）排，同一天重要的在前；已完成依完成日排
   K.LV = { high: '重要', mid: '一般', low: '有空再做' };
-  K.todos = function (list) {
+  // 有 day 的待辦只在那一天才顯示（date 不給就全部顯示）
+  K.todos = function (list, date) {
     var rank = { high: 0, mid: 1, low: 2 }, open = [], done = [];
-    list.forEach(function (x) { (x.done ? done : open).push(x); });
+    list.forEach(function (x) { if (date && !x.done && x.day && x.day !== date) return; (x.done ? done : open).push(x); });
     open.sort(function (a, b) { return (a.at || '9999') < (b.at || '9999') ? -1 : (a.at || '9999') > (b.at || '9999') ? 1 : (a.lv in rank ? rank[a.lv] : 1) - (b.lv in rank ? rank[b.lv] : 1); });
     done.sort(function (a, b) { return a.done < b.done ? -1 : a.done > b.done ? 1 : 0; });
     return { open: open, done: done };
