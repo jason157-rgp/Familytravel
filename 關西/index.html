@@ -255,6 +255,8 @@
         <div>
           <p class="note" style="margin-top: 0">刷哪張卡（回饋已扣 1.5% 海外手續費）：</p>
           <ul class="note" id="cardList"></ul>
+          <p class="note" id="quotaAsof"></p>
+          <div id="quotaList"></div>
           <p class="note" id="cardNote"></p>
           <p class="note">收據每天晚上拍照，記進《家庭旅費分帳簿》「2027-01 關西」。</p>
         </div>
@@ -285,6 +287,7 @@
       <details class="logbox">
         <summary>版本紀錄</summary>
         <ul class="log">
+          <li>v2.23.0（2027/01/01）App 與費用區新增剩餘刷卡額度，每晚更新。</li>
           <li>v2.22.2（2027/01/01）補計程車叫車 App 與付款方式。</li>
           <li>v2.22.1（2027/01/01）刷卡推薦依更新後的工具調整。</li>
           <li>v2.22.0（2027/01/01）要付錢的行程加「刷卡」欄，新增刷哪張卡速查，移除待辦。</li>
@@ -428,6 +431,8 @@
   window.addEventListener('storage', syncShop); window.addEventListener('pageshow', syncShop);
   document.getElementById('shopNote').textContent = T.shopNote;
   document.getElementById('cardList').innerHTML = T.cards.map(function (x) { return '<li>' + esc(x.w) + '：<b>' + esc(x.c) + '</b> ' + esc(x.net) + '</li>'; }).join('');
+  document.getElementById('quotaAsof').textContent = '剩餘刷卡額度（統計到 ' + T.quota.asof + '）';
+  document.getElementById('quotaList').innerHTML = K.quotaHtml(T.quota);
   document.getElementById('cardNote').textContent = T.cardNote;
   document.getElementById('packList').innerHTML = T.pack.map(function (g) { return '<div><h3>' + esc(g.g) + '</h3><ul>' + g.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('');
 })();

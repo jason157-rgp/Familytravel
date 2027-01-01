@@ -105,6 +105,16 @@
 
   /* 短欄位的名稱與順序（App 與企劃書共用） */
   K.FIELDS = [['go', '怎麼去'], ['pay', '付款'], ['card', '刷卡'], ['kid', '小魚乾'], ['book', '預約']];
+  /* 剩餘刷卡額度（App 與企劃書共用） */
+  K.quotaHtml = function (q) {
+    var n = function (x) { return Math.round(x).toLocaleString('en-US'); };
+    return q.items.map(function (x) {
+      var out = x.left <= 0, p = Math.max(0, Math.min(100, x.left / x.max * 100));
+      var v = out ? '用完了' : x.unit ? '剩 ' + x.left + ' ' + x.unit : 'NT$' + n(x.left) + '<small>約 ¥' + n(Math.floor(x.left / q.rate / 100) * 100) + '</small>';
+      return '<div class="qt' + (out ? ' out' : p <= 20 ? ' low' : '') + '"><div class="qt-h"><span><b>' + K.esc(x.c) + '</b>' + K.esc(x.w) + '</span><strong>' + v + '</strong></div>' +
+        '<div class="qt-b"><i style="width:' + p + '%"></i></div>' + (p <= 50 ? '<p>用完後：' + K.esc(x.next) + '</p>' : '') + '</div>';
+    }).join('');
+  };
   // 待辦：未完成依 at（日期）排，同一天重要的在前；已完成依完成日排
   K.LV = { high: '重要', mid: '一般', low: '有空再做' };
   K.todos = function (list) {

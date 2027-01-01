@@ -282,3 +282,13 @@ details.logbox > summary { cursor: pointer; width: max-content; padding-block: v
 /* 參考資料連結跳到的欄位 */
 .rows > li[id], .spots > li[id], tr[id], dt[id], .tile[id] { scroll-margin-top: calc(var(--bar-h) + var(--space-lg)); }
 .rows > li:target, .spots > li:target, tr:target > td, dt:target, dt:target + dd, .tile:target { background: color-mix(in oklab, var(--color-accent) 12%, transparent); transition: background .4s; }
+
+/* 剩餘刷卡額度 */
+.qt{padding:8px 0;border-top:1px solid var(--color-rule)}.qt:first-child{border-top:0;padding-top:0}
+.qt-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.qt-h span{min-width:0;font-size:13px;color:var(--color-ink-2)}.qt-h b{display:block;font-size:15px;color:var(--color-ink)}
+.qt-h strong{flex:none;text-align:right;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
+.qt-h small{display:block;font-size:12px;font-weight:400;color:var(--color-ink-2)}
+.qt-b{height:6px;margin-top:5px;border-radius:9px;background:var(--color-rule);overflow:hidden}.qt-b i{display:block;height:100%;border-radius:9px;background:var(--color-accent)}
+.qt.low .qt-b i{background:var(--color-error)}.qt.out .qt-h strong,.qt.low .qt-h strong{color:var(--color-error)}
+.qt p{margin:4px 0 0;font-size:12.5px;color:var(--color-ink-2)}
