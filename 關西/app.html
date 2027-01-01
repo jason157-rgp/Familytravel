@@ -212,6 +212,9 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
     }).join('') + '</ol>';
     if (d.evening) h += '<div class="eve"><b>🌙 睡前</b><ul>' + d.evening.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
 
+    // 刷卡
+    if (T.cards) h += '<div class="h2" id="cards">刷哪張卡</div><div class="card"><ul>' + T.cards.map(function (x) { return '<li><b>' + esc(x.c) + '</b>　' + esc(x.net) + '<br>' + esc(x.w) + '</li>'; }).join('') + '</ul><p class="shn">' + esc(T.cardNote) + '</p></div>';
+
     // 購物
     if (T.shop) h += '<div class="h2" id="shop">購物清單</div><div class="card pk sh">' + K.shopHtml(S.shop) + '<p class="shn">' + esc(T.shopNote) + '</p></div>';
 
