@@ -96,6 +96,15 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 .sh em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:0 7px;margin-right:6px;border-radius:99px;background:var(--pine);color:#fff}
 .sh img{display:block;width:130px;height:auto;margin-top:6px;border-radius:8px}
 .shn{margin:12px 0 0}
+.hd-b{display:flex;flex-direction:column;gap:6px;flex:none}
+.hd-b .btn{text-align:center}
+#docs,#sos{scroll-margin-top:10px}
+.docs .doc{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.docs .doc:first-child{border-top:0;padding-top:0}
+.docs .doc b{font-size:15px;font-weight:600}
+.docs .doc small{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.docs .doc .tel{font-variant-numeric:tabular-nums;color:var(--pine);font-weight:600;white-space:nowrap}
+.docs .doc em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--gold-soft);color:var(--gold-ink)}
 .foot{margin:24px 0 8px;text-align:center;font-size:12px;color:var(--muted)}
 
 /* 給櫃台看 */
@@ -166,7 +175,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
     var n = K.now(), ti = dayIdx(n.date), h = '';
     $('#preview').hidden = !K.preview;
     if (K.preview) $('#preview').textContent = '預覽模式：' + n.date + ' ' + K.hm(n.min);
-    h += '<div class="hd"><div><h1>' + esc(T.title) + '</h1><span>' + esc(T.version) + '・' + esc(T.updated) + '</span></div><a class="btn line" href="quota.html">💳 刷卡額度</a></div>';
+    h += '<div class="hd"><div><h1>' + esc(T.title) + '</h1><span>' + esc(T.version) + '・' + esc(T.updated) + '</span></div><div class="hd-b"><a class="btn line" href="#docs">📁 文件・電話</a><a class="btn line" href="quota.html">💳 刷卡額度</a></div></div>';
 
     if (n.date < T.days[0].d) {
       // 出發前：倒數、待辦、打包
@@ -214,6 +223,10 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
         buttons(it, true).replace('</div>', '<button type="button" class="btn line" data-skip="' + it.id + '">' + (S.skip[it.id] ? '↩︎ 恢復' : '跳過') + '</button></div>') + '</div></li>';
     }).join('') + '</ol>';
     if (d.evening) h += '<div class="eve"><b>🌙 睡前</b><ul>' + d.evening.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+
+    // 文件與急用電話
+    if (T.docs) h += '<div class="h2" id="docs">文件</div><div class="card docs">' + K.docsHtml(ti >= 0 ? n.date : '') + '<p class="shn">' + esc(T.docNote) + '</p></div>' +
+      '<div class="h2" id="sos">急用電話</div><div class="card docs">' + K.sosHtml() + '<p class="shn">' + esc(T.sosNote) + '</p></div>';
 
     // 購物
     if (T.shop) h += '<div class="h2" id="shop">購物清單</div><div class="card pk sh">' + K.shopHtml(S.shop) + '<p class="shn">' + esc(T.shopNote) + '</p></div>';

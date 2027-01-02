@@ -116,6 +116,15 @@
     }).join('');
   };
   // 待辦：未完成依 at（日期）排，同一天重要的在前；已完成依完成日排
+  /* 文件清單與急用電話（App 與企劃書共用）；date 有給就把當天會用到的排最前面 */
+  K.docsHtml = function (date, btn) {
+    var T = window.TRIP, a = (T.docs || []).slice(), hot = function (x) { return date && x.d.length < 7 && x.d.indexOf(date) >= 0; };
+    a = a.filter(hot).concat(a.filter(function (x) { return !hot(x); }));
+    return a.map(function (x) { return '<a class="doc' + (hot(x) ? ' hot' : '') + '" href="' + K.esc(x.u) + '" target="_blank" rel="noopener"><b>' + (hot(x) ? '<em>今天</em>' : '') + K.esc(x.n) + '</b><small>' + K.esc(x.w) + '</small></a>'; }).join('');
+  };
+  K.sosHtml = function () {
+    return (window.TRIP.sos || []).map(function (x) { return '<a class="doc" href="' + K.telUrl(/^0/.test(x.t) ? '+81' + x.t.slice(1) : x.t) + '"><b>' + K.esc(x.n) + '</b><span class="tel">' + K.esc(x.t) + '</span><small>' + K.esc(x.w) + '</small></a>'; }).join('');
+  };
   K.LV = { high: '重要', mid: '一般', low: '有空再做' };
   // 有 day 的待辦只在那一天才顯示（date 不給就全部顯示）
   K.todos = function (list, date) {
